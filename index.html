@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Swap Platform - Learn & Share Skills</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .search-bar {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            gap: 1rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Skills Section */
+        .section-title {
+            color: white;
+            font-size: 2rem;
+            margin: 2rem 0 1rem 0;
+            text-align: center;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .skill-card h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* My Requests Section */
+        .requests-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            margin-bottom: -2px;
+        }
+
+        .request-item {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .request-item:hover {
+            border-color: #667eea;
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-accepted {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-completed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        /* Pull Request Section */
+        .pull-request-form {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Profile Section */
+        .profile-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .profile-header {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .profile-info h2 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">🔄 SkillSwap</div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showSection('home')">Home</a></li>
+            <li><a href="#" onclick="showSection('explore')">Explore Skills</a></li>
+            <li><a href="#" onclick="showSection('requests')">My Requests</a></li>
+            <li><a href="#" onclick="showSection('pull-request')">Submit Pull Request</a></li>
+            <li><a href="#" onclick="showSection('profile')">Profile</a></li>
+        </ul>
+        <div class="user-info">
+            <div class="user-avatar">B</div>
+            <span>Bhavya</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Section -->
+        <div id="home-section">
+            <div class="hero">
+                <h1>Welcome to SkillSwap, Bhavya! 👋</h1>
+                <p>Learn new skills, share your knowledge, and grow together</p>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for skills (Java, SQL, DSA...)" id="searchInput">
+                    <button class="btn btn-primary" onclick="searchSkills()">Search</button>
+                </div>
+            </div>
+
+            <h2 class="section-title">📊 Your Dashboard</h2>
+            <div class="requests-container">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div style="text-align: center; padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Skills Requested</div>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Learning Now</div>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Pull Requests</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explore Skills Section -->
+        <div id="explore-section" class="hidden">
+            <h2 class="section-title">🚀 Explore Skills</h2>
+            <div class="skills-grid" id="skillsGrid">
+                <!-- Skills will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- My Requests Section -->
+        <div id="requests-section" class="hidden">
+            <h2 class="section-title">📋 My Requests</h2>
+            <div class="requests-container">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('active')">Active</button>
+                    <button class="tab" onclick="showTab('completed')">Completed</button>
+                    <button class="tab" onclick="showTab('pending')">Pending</button>
+                </div>
+                <div id="activeTab">
+                    <div class="request-item">
+                        <div class="request-header">
+                            <h3>Data Structures & Algorithms (DSA)</h3>
+                            <span class="status-badge status-accepted">In Progress</span>
+                        </div>
+                        <p><strong>Mentor:</strong> Sarah Johnson</p>
+                        <p><strong>Started:</strong> Jan 15, 2025</p>
+                        <p><strong>Progress:</strong> 65% complete</p>
+                        <button class="btn btn-primary btn-small" onclick="alert('Opening learning materials...')">Continue Learning</button>
+                    </div>
+                    <div class="request-item">
+                        <div class="request-header">
+                            <h3>Database Management Systems (DBMS)</h3>
+                            <span class="status-badge status-accepted">In Progress</span>
+                        </div>
+                        <p><strong>Mentor:</strong> Mike Chen</p>
+                        <p><strong>Started:</strong> Feb 1, 2025</p>
+                        <p><strong>Progress:</strong> 40% complete</p>
+                        <button class="btn btn-primary btn-small" onclick="alert('Opening learning materials...')">Continue Learning</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pull Request Section -->
+        <div id="pull-request-section" class="hidden">
+            <h2 class="section-title">✅ Submit Pull Request</h2>
+            <div class="pull-request-form">
+                <p style="color: #666; margin-bottom: 1.5rem;">After completing a skill, submit a pull request to showcase your learning and earn certification!</p>
+                <form onsubmit="submitPullRequest(event)">
+                    <div class="form-group">
+                        <label>Skill Completed *</label>
+                        <select required>
+                            <option value="">Select a skill</option>
+                            <option value="java">Java Programming</option>
+                            <option value="sql">SQL Database</option>
+                            <option value="dsa">Data Structures & Algorithms</option>
+                            <option value="dbms">Database Management Systems</option>
+                            <option value="daa">Design & Analysis of Algorithms</option>
+                            <option value="coa">Computer Organization & Architecture</option>
+                            <option value="cn">Computer Networks</option>
+                            <option value="c">C Programming</option>
+                            <option value="cpp">C++ Programming</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Project/Assignment Title *</label>
+                        <input type="text" required placeholder="e.g., E-Commerce Database Design">
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub Repository URL</label>
+                        <input type="url" placeholder="https://github.com/bhavya/project">
+                    </div>
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea required placeholder="Describe what you learned and what you built..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Key Concepts Learned *</label>
+                        <textarea required placeholder="List the main concepts and skills you mastered..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Pull Request</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profile-section" class="hidden">
+            <h2 class="section-title">👤 My Profile</h2>
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">B</div>
+                    <div class="profile-info">
+                        <h2>Bhavya</h2>
+                        <p style="color: #666;">bhavya@skillswap.com</p>
+                        <p style="color: #999; font-size: 0.9rem;">Member since: January 2025</p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">8</div>
+                                <div class="stat-label">Skills Mastered</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">5</div>
+                                <div class="stat-label">In Progress</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">4.8</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="margin: 2rem 0 1rem 0;">Skills I Can Teach</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">☕</div>
+                        <h3>Java</h3>
+                        <span class="status-badge" style="background: #d1ecf1; color: #0c5460;">Expert</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">🗄️</div>
+                        <h3>SQL</h3>
+                        <span class="status-badge" style="background: #d4edda; color: #155724;">Advanced</span>
+                    </div>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem 0;">Skills I'm Learning</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">🌳</div>
+                        <h3>DSA</h3>
+                        <span class="status-badge" style="background: #fff3cd; color: #856404;">In Progress - 65%</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">💾</div>
+                        <h3>DBMS</h3>
+                        <span class="status-badge" style="background: #fff3cd; color: #856404;">In Progress - 40%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Skill Modal -->
+    <div class="modal" id="requestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Request Skill</h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <form onsubmit="submitRequest(event)">
+                <div class="form-group">
+                    <label>Your Message</label>
+                    <textarea required placeholder="Why do you want to learn this skill? What are your goals?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Learning Time</label>
+                    <select>
+                        <option>Weekday Mornings</option>
+                        <option>Weekday Evenings</option>
+                        <option>Weekends</option>
+                        <option>Flexible</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const skills = [
+            { name: 'Java Programming', icon: '☕', category: 'Programming', teachers: 45, description: 'Master object-oriented programming with Java' },
+            { name: 'SQL Database', icon: '🗄️', category: 'Database', teachers: 38, description: 'Learn database querying and management' },
+            { name: 'C Programming', icon: '🔧', category: 'Programming', teachers: 32, description: 'Foundation of system programming' },
+            { name: 'C++ Programming', icon: '⚡', category: 'Programming', teachers: 35, description: 'Advanced OOP and system design' },
+            { name: 'Data Structures (DSA)', icon: '🌳', category: 'Algorithms', teachers: 42, description: 'Essential data structures and algorithms' },
+            { name: 'DBMS', icon: '💾', category: 'Database', teachers: 28, description: 'Database management systems concepts' },
+            { name: 'DAA', icon: '📊', category: 'Algorithms', teachers: 25, description: 'Design and analysis of algorithms' },
+            { name: 'COA', icon: '🖥️', category: 'Computer Arch', teachers: 22, description: 'Computer organization and architecture' },
+            { name: 'Computer Networks', icon: '🌐', category: 'Networking', teachers: 30, description: 'Networking protocols and concepts' }
+        ];
+
+        let currentSkill = null;
+
+        function renderSkills(searchTerm = '') {
+            const grid = document.getElementById('skillsGrid');
+            const filtered = skills.filter(skill => 
+                skill.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                skill.category.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+
+            grid.innerHTML = filtered.map(skill => `
+                <div class="skill-card">
+                    <div class="skill-icon">${skill.icon}</div>
+                    <h3>${skill.name}</h3>
+                    <p>${skill.description}</p>
+                    <div class="skill-stats">
+                        <span>👥 ${skill.teachers} teachers</span>
+                        <span>⭐ 4.8</span>
+                    </div>
+                    <button class="btn btn-primary btn-small" onclick="requestSkill('${skill.name}')">Request to Learn</button>
+                </div>
+            `).join('');
+        }
+
+        function showSection(section) {
+            document.querySelectorAll('[id$="-section"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById(section + '-section').classList.remove('hidden');
+            
+            if (section === 'explore') {
+                renderSkills();
+            }
+        }
+
+        function searchSkills() {
+            const searchTerm = document.getElementById('searchInput').value;
+            showSection('explore');
+            renderSkills(searchTerm);
+        }
+
+        function requestSkill(skillName) {
+            currentSkill = skillName;
+            document.getElementById('requestModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('requestModal').classList.remove('active');
+        }
+
+        function submitRequest(e) {
+            e.preventDefault();
+            alert(`Request sent for ${currentSkill}! You'll be notified when a mentor accepts your request.`);
+            closeModal();
+        }
+
+        function submitPullRequest(e) {
+            e.preventDefault();
+            alert('Pull request submitted successfully! It will be reviewed by your mentor.');
+            e.target.reset();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Initialize
+        renderSkills();
+    </script>
+</body>
+</html>
